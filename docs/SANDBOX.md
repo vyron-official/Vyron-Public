@@ -61,3 +61,31 @@ Vyron explain: app.vy
 ```
 
 A program with no declaration or explicit grants is reported as sandboxed.
+
+<!-- vyron-sandbox-docs:begin -->
+## Sandbox and permissions
+
+- Vyron runs programs **sandboxed by default**: files, network, environment,
+  processes and native code are denied unless granted.
+- Grant what a program needs with `--allow=SPEC` (for example
+  `--allow=fs.read:./data`). Run `vyron --explain program.vy` first to see
+  everything a program can touch.
+- A `#! requires ...` line at the top of a program is a **ceiling**: it states
+  what the program needs but never grants itself access. Grant it with
+  `--allow-declared`.
+- `--no-sandbox` (or `VYRON_SANDBOX=0`) turns the sandbox off for code you fully
+  trust. `--deny` rules still apply.
+- `--strict` requires declarations: undeclared programs get nothing.
+- `capabilities.mode()` reports `"sandbox"`, `"declared"` or `"open"`.
+
+### Known limits
+
+- Native code (`--allow=ffi`, VNI plugins, `--allow=all`) runs outside the
+  sandbox and can do anything the operating system allows. Grant it only for
+  code you trust. `--explain` prints a warning when it is granted.
+- The sandbox has not had an independent security audit. Do not rely on it as
+  the only defense against hostile code; combine it with OS-level isolation
+  (a container or a separate user) for untrusted input.
+- A hard link inside a granted directory that points at a file elsewhere is the
+  same file. Only grant directories you control.
+<!-- vyron-sandbox-docs:end -->

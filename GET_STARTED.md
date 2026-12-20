@@ -24,13 +24,13 @@ language, build a small tool, test it, and run it safely with permissions.
 **Windows** (PowerShell)
 
 ```powershell
-irm https://vyron-official.github.io/Vyron/install.ps1 | iex
+irm https://vyron-official.github.io/Vyron-Public/install.ps1 | iex
 ```
 
 **Linux, macOS and Termux** (Android)
 
 ```sh
-curl -fsSL https://vyron-official.github.io/Vyron/install.sh | sh
+curl -fsSL https://vyron-official.github.io/Vyron-Public/install.sh | sh
 ```
 
 Open a **new** terminal window, then check the install:
@@ -259,7 +259,8 @@ wordcount.vy
     fs.read:./data
 ```
 
-Run it in **sandbox** mode, where nothing is allowed unless you grant it:
+Vyron is sandboxed by default: nothing is allowed unless you grant it, and a
+declaration never grants itself access. Run it with the sandbox stated explicitly:
 
 ```sh
 vyron --sandbox wordcount.vy
@@ -391,6 +392,7 @@ Quick reference:
 | `vyronc compile file.vy -o file.vyc` | Compile to bytecode |
 | `vyron perms file` | Show requested permissions |
 | `vyron --sandbox` | Deny everything unless granted |
+| `vyron --no-sandbox` | Sandbox off (trusted code only) |
 | `vyron doctor --fix` | Check and repair the library |
 
 ## 10. If something goes wrong
@@ -400,6 +402,6 @@ Quick reference:
 | `vyron` is not found | Open a **new** terminal window so the updated `PATH` loads. |
 | A module fails to load | Run `vyron doctor --fix`. |
 | A permission error appears | Read the message. It names the capability to grant with `--allow`. |
-| Something else | Run `vyron --version` and `vyron doctor`, then open an issue on [GitHub](https://github.com/vyron-official/Vyron/issues) with their output. |
+| Something else | Run `vyron --version` and `vyron doctor`, then open an issue on [GitHub](https://github.com/vyron-official/Vyron-Public/issues) with their output. |
 
 Welcome to Vyron.

@@ -8,7 +8,7 @@ package capabilities
 #
 #   import capabilities
 #
-#   println(capabilities.mode())                      # "declared" | "sandbox"
+#   println(capabilities.mode())                      # "sandbox" | "declared" | "open"
 #   if capabilities.has("fs.read", "./data/in.txt") {
 #     println(fs.read_text("./data/in.txt"))
 #   }
@@ -26,8 +26,8 @@ private native sig __cap_granted() -> String[] = "__vyron_builtin_cap_granted"
 private native sig __cap_has(kind: String, target: String) -> Bool = "__vyron_builtin_cap_has"
 private native sig __cap_require(kind: String, target: String) -> Bool = "__vyron_builtin_cap_require"
 
-# "declared" (program/runner explicitly granted capabilities) or
-# "sandbox" (default: deny unless explicitly granted).
+# "sandbox" (default: deny unless explicitly granted), "declared" (the runner
+# granted capabilities with --allow / --allow-declared) or "open" (--no-sandbox).
 public sig mode() -> String {
   return __cap_mode()
 }

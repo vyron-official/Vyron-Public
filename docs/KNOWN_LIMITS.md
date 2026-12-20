@@ -32,3 +32,11 @@
 - Annotation processing supports source-template expansion (including `@generate_function`, `@generate_constant`, and `@generate_variable`), custom `annotation sig` templates, and AST-lowered runtime hooks such as `@on(call)`, `@on(return)`, `@on(read)`, and `@on(write)`. It does not provide a general user-defined transformation stage over arbitrary string-literal contents; string-literal processing remains the built-in `StringProcessor` behavior.
 - This local 0.9.9-beta.2 validation is Linux x86-64 only. Termux (aarch64), macOS, Windows (including real Windows JIT execution), and other targets still require their native CI/device runs. Windows native-module rebuilds also require `g++`, `clang` or `zig`; CFFI requires libffi.
 - `vyron-real` is provided as an argv[0] alias of the primary VVM host. It is not a separate runtime or a second execution engine.
+
+<!-- vyron-known-limits-2:begin -->
+- `--no-sandbox` (or `VYRON_SANDBOX=0`) is full trust: only `--deny` rules still
+  apply. Use it only for code you wrote or fully trust.
+- A hard link inside a granted directory that points at a file elsewhere is the
+  same file. Grant only directories you control.
+- The sandbox has not had an independent security audit.
+<!-- vyron-known-limits-2:end -->

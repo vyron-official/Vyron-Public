@@ -579,8 +579,9 @@ hosts and are rejected on hosts that cannot honour them.
 | Flag | Meaning |
 |---|---|
 | `--sandbox` | deny every capability unless granted |
+| `--no-sandbox` | disable the sandbox: unrestricted, trusted code only (`VYRON_SANDBOX=0`) |
 | `--allow <cap>` | grant one capability, repeatable |
-| `--allow-declared` | in sandbox mode, also grant what the program declares |
+| `--allow-declared` | also grant what the program declares (a declaration never grants itself) |
 | `--strict` | a program with no declaration gets no capabilities |
 | `--max-time <s>`, `--max-memory <MiB>` | resource limits |
 | `vyron perms <file>` | show the declared capabilities of a `.vy` or `.vyc` |

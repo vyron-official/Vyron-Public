@@ -1,6 +1,6 @@
 # Vyron — public distribution
 
-**The language where code can only do what it declares.**
+**The language where code only does what you allow.**
 
 Vyron is a closed-source programming language, virtual machine and JIT
 (KyronJIT) built around **trust in what you run**: capability declarations,
