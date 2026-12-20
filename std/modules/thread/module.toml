@@ -1,0 +1,4 @@
+[module]
+name = "thread"
+version = "0.9.0"
+source = "thread.vy"

@@ -1,0 +1,5 @@
+[module]
+name = "encoding"
+version = "0.9.0"
+source = "encoding.vy"
+description = "Hex, URL, UTF-8 encoding and validated UTF-8 decoding helpers."

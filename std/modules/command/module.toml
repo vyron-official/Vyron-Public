@@ -1,0 +1,4 @@
+[module]
+name = "command"
+version = "0.9.0"
+source = "command.vy"

@@ -1,0 +1,5 @@
+[module]
+name = "native_lib"
+version = "0.9.0"
+source = "native_lib.vy"
+description = "Safe path resolution and ownership wrapper for optional CFFI shared libraries."

@@ -1,0 +1,5 @@
+[module]
+name = "logging"
+version = "0.9.0"
+source = "logging.vy"
+description = "Named loggers with configurable severity thresholds."

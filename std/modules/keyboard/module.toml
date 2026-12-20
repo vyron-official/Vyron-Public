@@ -1,0 +1,4 @@
+[module]
+name = "keyboard"
+version = "0.9.0"
+source = "keyboard.vy"

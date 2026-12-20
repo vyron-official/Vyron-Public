@@ -1,0 +1,4 @@
+[module]
+name = "modulelib"
+version = "0.9.1"
+source = "modulelib.vy"

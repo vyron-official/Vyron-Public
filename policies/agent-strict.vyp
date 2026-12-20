@@ -1,0 +1,7 @@
+# agent-strict: pure computation. The code can touch nothing outside the VM.
+# Use for: untrusted snippets, calculators, text/data transforms on values you pass in.
+deny fs
+deny net
+deny env
+deny proc
+deny ffi

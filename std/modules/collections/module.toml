@@ -1,0 +1,4 @@
+[module]
+name = "collections"
+version = "0.9.0"
+source = "collections.vy"

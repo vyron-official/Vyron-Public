@@ -1,0 +1,4 @@
+[module]
+name = "url"
+version = "0.9.0"
+source = "url.vy"

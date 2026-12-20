@@ -1,0 +1,4 @@
+[module]
+name = "hex"
+version = "0.9.0"
+source = "hex.vy"

@@ -1,0 +1,7 @@
+[module]
+name = "tuple"
+version = "0.9.0"
+source = "tuple.vy"
+
+[cache]
+directory = "cache"

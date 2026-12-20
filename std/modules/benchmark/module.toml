@@ -1,0 +1,9 @@
+[module]
+name = "benchmark"
+version = "1.0.0"
+provider = "vyron_runtime"
+autoload = true
+source = "benchmark.vy"
+
+[native]
+library = "native/benchmark.so"

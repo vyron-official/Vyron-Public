@@ -1,0 +1,4 @@
+[module]
+name = "set"
+version = "0.9.0"
+source = "set.vy"

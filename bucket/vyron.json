@@ -1,0 +1,41 @@
+{
+  "version": "0.9.9-beta.1",
+  "description": "Vyron programming language, virtual machine, compiler and KyronJIT runtime.",
+  "homepage": "https://github.com/vyron-official/Vyron-Public",
+  "license": "Proprietary",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v0.9.9-beta.1/Vyron-0.9.9-beta.1-windows-x86_64.zip",
+      "hash": "a8381bfed6ca56f21f49598c190db7961f9b28a1b0b12a15a5dcfeba250711fe",
+      "extract_dir": "Vyron-0.9.9-beta.1-windows-x86_64"
+    },
+    "arm64": {
+      "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v0.9.9-beta.1/Vyron-0.9.9-beta.1-windows-aarch64.zip",
+      "hash": "a2b7bfcf52a54db4f613b1aa8f13a03f20052673cd5639a27537e231791b502f",
+      "extract_dir": "Vyron-0.9.9-beta.1-windows-aarch64"
+    }
+  },
+  "bin": [
+    [
+      "bin\\vyron.exe",
+      "vyron"
+    ],
+    [
+      "bin\\vyronc.exe",
+      "vyronc"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/vyron-official/Vyron-Public"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v$version/Vyron-$version-windows-x86_64.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v$version/Vyron-$version-windows-aarch64.zip"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+# vyron-agent: run AI-generated or untrusted Vyron code in a locked sandbox.
+#
+#   vyron-agent task.vy                      run a file (policy: workspace)
+#   vyron-agent -c 'println(1 + 2)'          run a snippet
+#   vyron-agent --policy strict task.vy      pick a ready-made policy
+#   vyron-agent --explain task.vy            show what the code could touch, run nothing
+#   vyron-agent --json -c '...'              machine-readable result for agent frameworks
+#
+# Exit codes: the program's own code; 124 time limit; 2 usage/policy error.
+set -Eeuo pipefail
+
+POLICY=workspace; WORKSPACE="./workspace"; TIME=30; MEM=512
+AUDIT=""; JSON=0; EXPLAIN=0; CODE=""; FILE=""
+
+usage() { sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; cat <<'U'
+
+Options:
+  --policy NAME|FILE   strict | readonly | workspace (default) | web | path/to/file.vyp
+  --workspace DIR      the only directory the code may use (default ./workspace)
+  --time SECONDS       wall-clock limit (default 30)
+  --memory MiB         memory limit (default 512)
+  --audit FILE         append one JSON line per run (what ran, policy, result)
+  --json               print {"ok","exit","stdout","stderr","duration_s","policy"}
+  --explain            print the permissions and exit
+  -c CODE              run a code snippet instead of a file
+U
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --policy) POLICY="${2:?}"; shift 2;;
+    --workspace) WORKSPACE="${2:?}"; shift 2;;
+    --time) TIME="${2:?}"; shift 2;;
+    --memory) MEM="${2:?}"; shift 2;;
+    --audit) AUDIT="${2:?}"; shift 2;;
+    --json) JSON=1; shift;;
+    --explain) EXPLAIN=1; shift;;
+    -c) CODE="${2:?}"; shift 2;;
+    -h|--help) usage; exit 0;;
+    -*) echo "vyron-agent: unknown option $1" >&2; exit 2;;
+    *) FILE="$1"; shift; break;;
+  esac
+done
+[ -n "$CODE" ] || [ -n "$FILE" ] || { usage >&2; exit 2; }
+command -v vyron >/dev/null || { echo "vyron-agent: vyron not found on PATH" >&2; exit 2; }
+
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$WORKSPACE"; WS="$(cd "$WORKSPACE" && pwd)"
+
+# resolve the policy
+find_policy() {
+  local name="$1" d
+  [ -f "$name" ] && { echo "$name"; return; }
+  for d in "${VYRON_POLICY_DIR:-}" "$HOME/.local/share/vyron/policies" \
+           "${PREFIX:-/usr}/share/vyron/policies" \
+           "$(dirname "$0")/../policies" ./policies; do
+    [ -n "$d" ] && [ -f "$d/agent-$name.vyp" ] && { echo "$d/agent-$name.vyp"; return; }
+  done
+  return 1
+}
+SRC="$(find_policy "$POLICY")" || { echo "vyron-agent: policy '$POLICY' not found" >&2; exit 2; }
+sed "s#@WORKSPACE@#$WS#g" "$SRC" > "$TMP/policy.vyp"
+
+if [ -n "$CODE" ]; then FILE="$TMP/snippet.vy"; printf '%s\n' "$CODE" > "$FILE"; fi
+[ -f "$FILE" ] || { echo "vyron-agent: no such file: $FILE" >&2; exit 2; }
+
+ARGS=(--sandbox --policy "$TMP/policy.vyp" --max-time "$TIME" --max-memory "$MEM")
+if [ "$EXPLAIN" = 1 ]; then exec vyron "${ARGS[@]}" --explain "$FILE"; fi
+
+esc() { awk 'BEGIN{ORS=""} {gsub(/\\/,"\\\\"); gsub(/"/,"\\\""); gsub(/\t/,"\\t"); gsub(/\r/,""); print (NR>1?"\\n":"") $0}' "$1"; }
+sum() { (sha256sum "$1" 2>/dev/null || shasum -a 256 "$1" 2>/dev/null || echo "unknown") | cut -d' ' -f1; }
+
+START=$SECONDS; RC=0
+vyron "${ARGS[@]}" "$FILE" >"$TMP/out" 2>"$TMP/err" || RC=$?
+DUR=$((SECONDS-START))
+OK=false; [ "$RC" -eq 0 ] && OK=true
+
+if [ -n "$AUDIT" ]; then
+  printf '{"time":"%s","policy":"%s","sha256":"%s","exit":%d,"duration_s":%d}\n' \
+    "$(date -u +%FT%TZ)" "$POLICY" "$(sum "$FILE")" "$RC" "$DUR" >> "$AUDIT"
+fi
+if [ "$JSON" = 1 ]; then
+  printf '{"ok":%s,"exit":%d,"policy":"%s","duration_s":%d,"stdout":"%s","stderr":"%s"}\n' \
+    "$OK" "$RC" "$POLICY" "$DUR" "$(esc "$TMP/out")" "$(esc "$TMP/err")"
+else
+  cat "$TMP/out"; cat "$TMP/err" >&2
+fi
+exit "$RC"

@@ -1,0 +1,10 @@
+[module]
+name = "cffi"
+version = "0.9.0"
+source = "cffi.vy"
+provider = "vyron_runtime"
+autoload = true
+
+[native]
+# The loader supplies the host platform suffix: .so, .dylib or .dll.
+library = "native/cffi"

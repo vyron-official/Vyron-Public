@@ -1,0 +1,5 @@
+[module]
+name = "algorithm"
+version = "0.9.0"
+source = "algorithm.vy"
+description = "Generic search, sorting, aggregation, and sequence algorithms."

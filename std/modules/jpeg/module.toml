@@ -1,0 +1,4 @@
+[module]
+name = "jpeg"
+version = "0.9.0"
+source = "jpeg.vy"

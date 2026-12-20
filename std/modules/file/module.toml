@@ -1,0 +1,12 @@
+[module]
+name = "file"
+version = "0.9.0"
+source = "file.vy"
+provider = "vyron_runtime"
+autoload = true
+
+[native]
+library = "native/file.so"
+
+[cache]
+directory = "cache"

@@ -1,0 +1,4 @@
+[module]
+name = "curl"
+version = "0.9.0"
+source = "curl.vy"

@@ -1,0 +1,5 @@
+[module]
+name = "http"
+version = "0.9.0"
+source = "http.vy"
+description = "HTTP GET/POST and downloads through the libcurl-backed curl module."

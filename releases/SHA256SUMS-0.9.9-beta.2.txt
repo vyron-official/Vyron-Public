@@ -1,0 +1,2 @@
+e6df6213188a0e8f5055d0787b6fb58555af04770e54c2aa49d14ed73e57b35a  Vyron-0.9.9-beta.2-linux-x86_64.zip
+b2dafa8d6b80d6d90721099da33d1a31e89d337e0a487b97ef48fd039d1a0f82  Vyron-0.9.9-beta.2-linux-x86_64.tar.gz

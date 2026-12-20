@@ -1,0 +1,4 @@
+[module]
+name = "path"
+version = "0.9.0"
+source = "path.vy"

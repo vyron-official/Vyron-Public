@@ -1,0 +1,135 @@
+VYRON COMMERCIAL LICENSE (VCL) — Version 1.0
+Copyright (c) 2026 Samuel Orji. All rights reserved.
+
+IMPORTANT: Vyron is proprietary, closed-source software. This is NOT an open
+source license. Read it before using Vyron.
+
+1. DEFINITIONS
+   "Vyron" means the Vyron programming language, compiler, virtual machine,
+   JIT backend (KyronJIT), shell/REPL, command-line tools, SDK, bytecode
+   formats, build and release tooling, and all related source code, in source
+   or binary form, including every version and every derived work.
+   "Official Distribution" means binaries, packages and the standard library
+   published by the Licensor in the repository https://github.com/vyron-official/Vyron-Public
+   or through other channels the Licensor designates.
+   "Licensor" means Samuel Orji and any successor or assignee.
+   "Commercial Use" means any use of Vyron by or for a for-profit
+   organisation, or any use that is intended to generate revenue, directly or
+   indirectly, including: running Vyron programs in production for a business,
+   shipping Vyron programs, runtimes or bytecode to customers, offering a
+   service or product built on Vyron, or using Vyron in paid consulting or
+   paid training.
+   "Free Use" means Non-Commercial Use: personal learning, hobby projects,
+   academic study and research, evaluation for up to 30 days, and use by
+   registered non-profit organisations.
+
+2. FREE USE (NO FEE)
+   The Licensor grants you a worldwide, revocable, non-exclusive,
+   non-transferable, non-sublicensable licence to download the Official
+   Distribution and run it for Free Use, at no charge.
+   Programs that you write in the Vyron language remain yours. This licence
+   does not claim ownership of your programs, and the output produced by
+   Vyron is yours.
+
+3. COMMERCIAL USE (FEE REQUIRED)
+   Commercial Use requires a paid commercial licence from the Licensor. Fees,
+   seat counts and terms are set out in the commercial licence agreement or
+   order form you obtain from the Licensor. Without a paid commercial licence
+   in force, you have no right to make Commercial Use of Vyron. Contact:
+   licensing via https://github.com/vyron-official/Vyron-Public (open an
+   issue labelled "licensing") or the contact the Licensor publishes there.
+
+4. RESTRICTIONS (APPLY TO EVERYONE, PAID OR FREE)
+   You must not, and must not permit anyone else to:
+   (a) copy, reproduce or redistribute Vyron, in whole or in part, other than
+       the unmodified Official Distribution as permitted in Section 5;
+   (b) fork, clone for the purpose of derivation, modify, adapt, translate or
+       create derivative works of Vyron, including its language design,
+       grammar, bytecode format and standard library;
+   (c) rebrand, rename, white-label or re-badge Vyron, or present Vyron or any
+       derivative of it as your own or as a different product, language or
+       project;
+   (d) reverse engineer, decompile, disassemble or otherwise attempt to
+       derive the source code of Vyron, except to the limited extent this
+       restriction is prohibited by applicable law;
+   (e) remove, alter or obscure any copyright, licence, attribution,
+       trademark or integrity-check notice, or tamper with, disable or
+       circumvent any licence, signature, integrity or security mechanism;
+   (f) use Vyron, its source, documentation, standard library or output to
+       build, train or improve a competing programming language, compiler,
+       virtual machine or runtime;
+   (g) offer Vyron to third parties as a hosted, managed or "as a service"
+       product, or sublicense, rent, lease or sell Vyron, without a separate
+       written agreement with the Licensor;
+   (h) publish benchmark results of Vyron without clearly disclosing the
+       methodology and the exact version used.
+
+5. REDISTRIBUTION OF THE OFFICIAL DISTRIBUTION
+   You may mirror the unmodified Official Distribution archives, with this
+   LICENSE included and all notices intact, solely to give other people access
+   to Free Use. Any modified, repackaged, re-signed or rebranded distribution
+   is prohibited.
+
+6. SOURCE CODE
+   The Vyron implementation source code is confidential and is not licensed
+   to you. Where documentation, the standard library (.vy files), examples or
+   SDK headers are published in the public repository, they are published so
+   that you can learn and use Vyron, not so that you can copy them into other
+   projects or derive new languages from them. Section 4 applies to them.
+   You may, however, copy short excerpts of the documentation and examples
+   into your own programs, tutorials and articles for the purpose of using or
+   teaching Vyron, with attribution.
+
+7. TRADEMARKS
+   "Vyron", "KyronJIT", "VyronVM", the Vyron logo and related names are marks
+   of the Licensor. No trademark right is granted. See TRADEMARKS.md.
+
+8. THIRD-PARTY COMPONENTS
+   Third-party components bundled with Vyron are licensed under their own
+   terms, listed in THIRD_PARTY_NOTICES.md. Nothing in this licence restricts
+   rights you hold under those third-party licences in respect of those
+   components alone.
+
+9. TERMINATION
+   This licence terminates automatically, without notice, if you breach it.
+   On termination you must stop using Vyron and delete all copies. Sections 4,
+   6, 7, 10, 11 and 12 survive termination.
+
+10. NO WARRANTY
+   VYRON IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
+   NON-INFRINGEMENT.
+
+11. LIMITATION OF LIABILITY
+   TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE LICENSOR SHALL NOT BE LIABLE
+   FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES,
+   OR LOSS OF PROFITS OR DATA, ARISING OUT OF THE USE OF OR INABILITY TO USE
+   VYRON.
+
+12. GENERAL
+   The Licensor may release future versions under different terms; a version
+   you already lawfully obtained continues under the licence you received it
+   with, except that versions released before 0.9.9-beta.1 under the Apache
+   License 2.0 remain available under that licence only to the extent they
+   were already lawfully distributed under it. This Agreement is governed by
+   the laws chosen in your commercial agreement or, absent one, by the laws of
+   the Licensor's place of residence. If any provision is unenforceable, the
+   remainder stays in effect.
+
+13. CLARIFICATIONS (apply to every version of this licence)
+   (a) AI agents and third-party code. Running programs inside your own
+       product or business, including programs written by third parties,
+       customers or AI systems, is Commercial Use of Vyron by you and needs a
+       commercial licence, exactly like running your own programs.
+   (b) Hosted execution. Section 4(g) means you may not make Vyron itself
+       available to others as a hosted, managed or "as a service" runtime
+       (for example, a public "run Vyron code" API or playground) without a
+       separate written agreement with the Licensor.
+   (c) Your programs. Programs you write remain yours (Section 2). Delivering a
+       program to someone else does not by itself grant them any right to the
+       Vyron runtime; they need their own Free Use or commercial licence unless
+       your commercial agreement with the Licensor says otherwise.
+   (d) Evaluation. Free Use includes evaluation for up to 30 days; after that,
+       Commercial Use needs a commercial licence.
+   (e) Licensing contact. Requests are handled as described in Section 3 and in
+       docs/COMMERCIAL.md.

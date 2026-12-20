@@ -1,0 +1,7 @@
+[module]
+name = "exception"
+version = "0.9.0"
+source = "exception.vy"
+
+[cache]
+directory = "cache"

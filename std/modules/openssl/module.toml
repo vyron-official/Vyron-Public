@@ -1,0 +1,4 @@
+[module]
+name = "openssl"
+version = "0.9.0"
+source = "openssl.vy"

@@ -1,0 +1,4 @@
+[module]
+name = "fs"
+version = "0.9.0"
+source = "main.vy"

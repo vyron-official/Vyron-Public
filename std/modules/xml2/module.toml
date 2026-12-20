@@ -1,0 +1,4 @@
+[module]
+name = "xml2"
+version = "0.9.0"
+source = "xml2.vy"

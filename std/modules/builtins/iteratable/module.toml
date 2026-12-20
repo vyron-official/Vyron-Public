@@ -1,0 +1,7 @@
+[module]
+name = "iteratable"
+version = "0.9.0"
+source = "iteratable.vy"
+
+[cache]
+directory = "cache"

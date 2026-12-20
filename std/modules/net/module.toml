@@ -1,0 +1,4 @@
+[module]
+name = "net"
+version = "0.9.0"
+source = "net.vy"

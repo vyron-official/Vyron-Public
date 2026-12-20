@@ -1,0 +1,4 @@
+[module]
+name = "text"
+version = "0.9.0"
+source = "text.vy"

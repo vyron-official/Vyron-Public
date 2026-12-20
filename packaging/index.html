@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vyron: trust what you run</title>
+<meta name="google-site-verification" content="QjEI-zstIM9evSoaSNv1IyJTWk4lYa2gCgq5rI9BTLk" />
+<meta name="description" content="Vyron is a programming language whose virtual machine enforces what each program may touch.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1fb;--ink:#141a3a;--soft:#4a527a;--blue:#2b3fd6;--on:#fff;--panel:#fff;--line:#c9d0ee}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10142b;--ink:#eef1fb;--soft:#aab2da;--blue:#8fa0ff;--on:#10142b;--panel:#1a2042;--line:#333c6e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+main,header,footer{max-width:760px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding-top:20px;padding-bottom:20px}
+header b{font-size:1.4rem;font-weight:800}
+a{color:var(--blue)}
+h1{font-size:clamp(3rem,13vw,6rem);line-height:.95;letter-spacing:-.035em;font-weight:800;margin:40px 0 20px}
+h2{font-size:1.8rem;line-height:1.15;margin:72px 0 12px}
+p{color:var(--soft);max-width:34em;margin:0 0 20px}
+pre,code,.perm,.tabs button,.copy{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px}
+.box{background:var(--panel);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
+.tabs{display:flex;border-bottom:2px solid var(--ink)}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.tabs button{flex:1;padding:12px;border:0;background:none}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+pre{margin:0;padding:18px;overflow-x:auto}
+.copy{display:block;width:100%;padding:14px;border:0;background:var(--blue);color:var(--on);font-weight:700}
+.note{font-size:.9rem;margin-top:12px}
+.perms{display:grid;gap:8px;margin:20px 0}
+.perm{display:flex;justify-content:space-between;gap:12px;text-align:left;padding:14px;border-radius:10px;border:2px solid var(--line);background:var(--panel)}
+.perm[aria-pressed=true]{border-color:var(--blue)}
+.perm span:last-child{font-weight:700}
+.perm[aria-pressed=true] span:last-child{color:var(--blue)}
+footer{margin-top:72px;padding-top:24px;padding-bottom:40px;border-top:2px solid var(--line);color:var(--soft);font-size:.9rem}
+</style>
+</head>
+<body>
+<header><b>Vyron</b><a href="https://github.com/__REPO__">GitHub</a></header>
+<main>
+<h1>Trust what you run.</h1>
+<p>Vyron is a programming language with its own virtual machine and JIT. Each program can declare what it may touch, and the machine enforces it.</p>
+
+<div class="box">
+  <div class="tabs" role="group" aria-label="Operating system">
+    <button aria-pressed="true" data-cmd="curl -fsSL __BASE_URL__/install.sh | sh">Linux, macOS, Termux</button>
+    <button aria-pressed="false" data-cmd="irm __BASE_URL__/install.ps1 | iex">Windows</button>
+  </div>
+  <pre><code id="cmd">curl -fsSL __BASE_URL__/install.sh | sh</code></pre>
+  <button class="copy" id="copy">Copy command</button>
+</div>
+<p class="note">Version __VERSION__ (beta). Termux (aarch64) is experimental. <a href="https://github.com/__REPO__/releases/tag/__TAG__">Download files and checksums</a></p>
+
+<h2>Permissions are part of the program</h2>
+<p>Tap a permission to see how the declaration at the top of a file changes.</p>
+<div class="box"><pre><code id="req"></code></pre></div>
+<div class="perms">
+  <button class="perm" aria-pressed="true" data-p="fs.read:./data"><span>Read ./data</span><span>Declared</span></button>
+  <button class="perm" aria-pressed="true" data-p="net:api.example.com:443"><span>Reach api.example.com</span><span>Declared</span></button>
+</div>
+<p>Run with <code>--sandbox</code> to deny everything, or <code>vyron perms app.vyc</code> to see what a program asks for.</p>
+
+<h2>Pattern matching that reads plainly</h2>
+<div class="box"><pre><code>sig describe(v: Any) -> String {
+  return match v {
+    null             -> "nothing"
+    1 | 2 | 3        -> "small"
+    4..9             -> "single digit"
+    is Int if v > 99 -> "big int"
+    [head, ...tail]  -> "a list"
+    else             -> "something else"
+  }
+}</code></pre></div>
+
+<h2>One file, any Vyron machine</h2>
+<p>Source files end in <code>.vy</code>. Compiled <code>.vyc</code> bytecode holds a whole program that runs on any host with a Vyron VM.</p>
+</main>
+<footer>Vyron __VERSION__. Write once. Run anywhere. Trust what you run.</footer>
+<script>
+const $=s=>document.querySelectorAll(s),cmd=document.getElementById('cmd'),copy=document.getElementById('copy');
+$('.tabs button').forEach(b=>b.onclick=()=>{
+  $('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  cmd.textContent=b.dataset.cmd;copy.textContent='Copy command';
+});
+copy.onclick=()=>navigator.clipboard.writeText(cmd.textContent)
+  .then(()=>copy.textContent='Copied',()=>copy.textContent='Press and hold the command to copy');
+function draw(){
+  const p=[...$('.perm[aria-pressed=true]')].map(b=>b.dataset.p);
+  document.getElementById('req').textContent=p.length?'#! requires '+p.join(' '):'# no permissions declared';
+}
+$('.perm').forEach(b=>b.onclick=()=>{
+  const on=b.getAttribute('aria-pressed')!=='true';
+  b.setAttribute('aria-pressed',on);
+  b.lastElementChild.textContent=on?'Declared':'Not declared';
+  draw();
+});
+draw();
+</script>
+</body>
+</html>

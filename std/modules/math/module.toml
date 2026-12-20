@@ -1,0 +1,4 @@
+[module]
+name = "math"
+version = "0.9.0"
+source = "math.vy"

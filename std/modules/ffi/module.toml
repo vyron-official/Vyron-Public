@@ -1,0 +1,4 @@
+[module]
+name = "ffi"
+version = "0.9.0"
+source = "ffi.vy"

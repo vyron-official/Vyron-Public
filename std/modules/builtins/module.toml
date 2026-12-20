@@ -1,0 +1,7 @@
+[module]
+name = "annotation"
+version = "0.9.0"
+source = "annotation.vy"
+
+[cache]
+directory = "cache"

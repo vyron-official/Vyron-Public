@@ -1,0 +1,9 @@
+[module]
+name = "sync"
+version = "0.9.9-beta.2"
+provider = "vyron_runtime"
+autoload = true
+source = "sync.vy"
+
+[native]
+library = "native/sync.so"

@@ -1,0 +1,4 @@
+[module]
+name = "enumset"
+version = "0.9.0"
+source = "enumset.vy"

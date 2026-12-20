@@ -1,0 +1,4 @@
+[module]
+name = "log"
+version = "0.9.0"
+source = "log.vy"

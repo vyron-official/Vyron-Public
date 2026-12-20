@@ -1,0 +1,4 @@
+[module]
+name = "tuples"
+version = "0.9.0"
+source = "tuples.vy"

@@ -1,0 +1,4 @@
+[module]
+name = "vycompose"
+version = "1.0.0"
+source = "vycompose.vy"

@@ -1,0 +1,4 @@
+[module]
+name = "vyra"
+version = "0.9.0"
+source = "vyra.vy"

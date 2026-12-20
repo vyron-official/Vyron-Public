@@ -1,0 +1,7 @@
+[module]
+name = "map"
+version = "0.9.0"
+source = "map.vy"
+
+[cache]
+directory = "cache"

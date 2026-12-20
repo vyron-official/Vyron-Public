@@ -1,0 +1,8 @@
+# agent-readonly: the agent may READ its workspace and nothing else.
+# Use for: analysis, summarising, searching files you hand to the agent.
+allow fs.read:@WORKSPACE@
+deny fs.write
+deny net
+deny env
+deny proc
+deny ffi

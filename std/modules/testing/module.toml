@@ -1,0 +1,5 @@
+[module]
+name = "testing"
+version = "0.9.0"
+source = "testing.vy"
+description = "Assertion helpers and reusable test-suite result tracking."

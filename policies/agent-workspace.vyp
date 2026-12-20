@@ -1,0 +1,8 @@
+# agent-workspace (default): read and write inside the workspace only.
+# Use for: coding agents, report builders, file generators.
+allow fs.read:@WORKSPACE@
+allow fs.write:@WORKSPACE@
+deny net
+deny env
+deny proc
+deny ffi

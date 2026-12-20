@@ -1,0 +1,4 @@
+[module]
+name = "sqlite"
+version = "0.9.0"
+source = "sqlite.vy"

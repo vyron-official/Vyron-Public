@@ -1,0 +1,4 @@
+[module]
+name = "deque"
+version = "0.9.0"
+source = "deque.vy"

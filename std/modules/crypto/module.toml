@@ -1,0 +1,5 @@
+[module]
+name = "crypto"
+version = "0.9.0"
+source = "crypto.vy"
+description = "OpenSSL EVP digests, HMAC, secure random bytes, and Base64."

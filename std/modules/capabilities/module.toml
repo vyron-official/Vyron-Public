@@ -1,0 +1,4 @@
+[module]
+name = "capabilities"
+version = "0.9.8"
+source = "capabilities.vy"
