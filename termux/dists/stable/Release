@@ -1,0 +1,28 @@
+Architectures: aarch64
+Codename: stable
+Components: main
+Date: Sun, 20 Dec 2026 17:00:51 +0000
+Description: Vyron programming language packages
+Label: Vyron
+Origin: Vyron
+Suite: stable
+MD5Sum:
+ 2607431701583dd24d94acfa22f147e1              185 Release
+ f072f6988e54f8b6f93a60eb5bc10603              573 main/binary-aarch64/Packages
+ c1e717f60aedf1af02cc5ca920fa1a55              414 main/binary-aarch64/Packages.gz
+ 22df2ffbe11429cc0c77921f23feb780              496 main/binary-aarch64/Packages.xz
+SHA1:
+ 36022aceca62075788cbb676b748e5fb34df3597              185 Release
+ 6ea50afcd19b47f2180a3a3924ff703a4825e5b8              573 main/binary-aarch64/Packages
+ 97188caadd7f3e3a775257cbd4c51befb82d3b69              414 main/binary-aarch64/Packages.gz
+ e2cc2e59c3bb280a3b2832ab24e2e688461e3460              496 main/binary-aarch64/Packages.xz
+SHA256:
+ e377cba02f55d5354a731833e1c04913d2d11168161f8602e8e0dc0ff66e807e              185 Release
+ d2a2de6d4cd59a4e750dda151ba755a4ae241d655ba78dcb3dd2ecf3c6f5de35              573 main/binary-aarch64/Packages
+ 71c076a1dd722c61fcef2d670119d323afce15028c7eee8dc3deeb4d5fffa6cd              414 main/binary-aarch64/Packages.gz
+ e97511cab19c4ce54f40996e93a2d394c46c54ac73dc2982b0639bba9a0095a9              496 main/binary-aarch64/Packages.xz
+SHA512:
+ d407513c0991ca2048dd13b88df5c60be9e58f513fde7c99e4d41831cff6011f9bbb76e0e2b2b9caa3bfc9f5e599581b75fe496daccaa7339e4f43aef91187cb              185 Release
+ acf79233b34388fbaa9e45ad1191c795700a7a4d8f537cb497b641265ae06585af440fb1f2276492817d1594c116137dd339f247400238270613adadc4f38e79              573 main/binary-aarch64/Packages
+ cee7e2a40f19bc8a36f751055f7cf5b86b93851e58ba8bb5e2ce6bd40de384f22bce54fe3146d2a60706c6a50601b2051b2a6d7dc021c7605e8f52d4ebf60406              414 main/binary-aarch64/Packages.gz
+ 448b87f4e63c807f479bb92ba39e3d3b9a4612f0388d699ff509d21c3d6d49fb515dfdb12c1bf9aff57135c883894b0c3be98c56e9d1ad00322a86873a71121a              496 main/binary-aarch64/Packages.xz

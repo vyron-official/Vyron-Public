@@ -1,0 +1,43 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Architectures: amd64 arm64
+Codename: stable
+Components: main
+Date: Sun, 20 Dec 2026 17:00:51 +0000
+Description: Vyron programming language packages
+Label: Vyron
+Origin: Vyron
+Suite: stable
+MD5Sum:
+ 2a54c1bf4d83d80801f13a31eeeeca36             1046 Packages
+ ee8e03fe94ac235f0e9d7850146cc578              511 Packages.gz
+ 9adb498ddcbd7e94d655d48b437071f2              189 Release
+SHA1:
+ 3b1b0ef9398255af49ae17db413ab2c8cc37d40a             1046 Packages
+ d1237e9bb03ec411456f7aaa1f828d208e4b8b40              511 Packages.gz
+ ec034d9f237333c6ef529bbbdcff2ae622e8338b              189 Release
+SHA256:
+ fd2ee3dc85668583c408d599625b83889298285587b46b3d605b15e9e8438826             1046 Packages
+ a3e52864563323915f6525a0ce57ec1aa8ebacc0df46ce1128dec28fe49eb70f              511 Packages.gz
+ a4485f175dbdfe356dda35e878a0a1d19085374f6fdaff0639ac1282e9e5e454              189 Release
+SHA512:
+ a84e14e46e1ffd140700cb19f6688ca133797d8d40502c374c3ddce950c926a0aabae6e774f86bea6c7d5449468f03f7bb161f6e072074f883bdee97fa19b5e3             1046 Packages
+ dc555cc4b8cdc33a3338dcdb23a1ec451fee39ed79c9d4626dc558c1e362fad5b2a7bf9a62de44c604d2788554c0f5e8eb495b98fb98e817dbe742bed10d94c8              511 Packages.gz
+ 7fce40b7d535ebe1fa9f89db7e190137370778579f370c58445313277ba33071bd41f84b3f2c25febff4281e545983f9bd579d335a796527bd6515064ccf9bf3              189 Release
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEtY5fRxQsJJKvJfA3TydR7OSMR1oFAmsoCcMACgkQTydR7OSM
+R1ottQ/+PyuObTxSd1rM/e04/VwcXD/cfkpvHEa3p2PKmNwlaUCUWyJsXhlGMAsC
+rMtfYyu8rTmIe7f5l+CTSPs+wIYF57ndTmS1rwVy2pGBQpbnu7C/v9SGrPkMQ1ui
+oOMqXM/sVPmiypUSt3Oesfj+suBaoD/bS2GITi6X2CoJE0ZJOfp/gXXfy1J6C/Xy
+fT/o7hjHxktMAIY5rfnGt9/0JAmovQVufA1rbcSw3YPiRlNNkj1kpGWLhl2Xhavm
+x3gNyk1PUiMv429MNkGxauhA2ed+j0CDQDFDRDW26xA+cz4v0SNrRhr6Vks8oVZU
+Oqj/7PMVwiOVd+wXpu2PIt5lzjQOBIHhIhuzIYhm9a2rLnuzW/XFoZiQXgWPPy6n
+ewGGi3IQPAoQu1+QoP4jDwm03yxCQ2Az2dygMw94G6NMZuhgvzdLXjQXaKyAokyz
+UpCqwMhee0kyzaTubmGrkeiT8uKW7prVyNGtkGTIs73NY4PDOBzOJwFItWOgsVZp
+hDfssQAriP2EFkZNpw+HuF5X9GgbEfIxl6NfOY9Vt5cSIeDHRXyUtOaVn6n74ZSH
+zVbPg4JGtHXKhCzBCHje3DMV4azblDRi/sOGLaZN1O9qMn/f0BjhPLXwrIgxzoQy
+pcPaOsJVZzF9pgTLodGS8bJlZYP+H4O4Bav2D2HnBt0XoA7+oVc=
+=cddv
+-----END PGP SIGNATURE-----

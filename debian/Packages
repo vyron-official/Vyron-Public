@@ -1,0 +1,32 @@
+Package: vyron
+Version: 0.9.9-beta.2
+Architecture: amd64
+Maintainer: Vyron Project
+Installed-Size: 16472
+Filename: ./vyron_0.9.9-beta.2_amd64.deb
+Size: 6071516
+MD5sum: e850696f914d5c007e8cf6345bc0bc56
+SHA1: 0fea60aaf769aea3791d62673c388ab2137e0305
+SHA256: 6c90ea8a6833e4204aeb974a22b1f975f099469c55d751cc4f9cc71fc9af0619
+Section: devel
+Priority: optional
+Description: Vyron programming language 0.9.9-beta.2
+ Self-contained runtime: VM, KyronJIT native JIT, standard library, man page and docs.
+ No extra packages needed.
+
+Package: vyron
+Version: 0.9.9-beta.2
+Architecture: arm64
+Maintainer: Vyron Project
+Installed-Size: 16072
+Filename: ./vyron_0.9.9-beta.2_arm64.deb
+Size: 5783838
+MD5sum: 70e2b6bb85d57ba0b21bb14ac346ff2c
+SHA1: a05f6bb073504035bc653696d8c31a470a32f594
+SHA256: 36ac56829df59ef8ec8f2ef48ee939ad57de51bdc57d433174fceb2462c0bc2a
+Section: devel
+Priority: optional
+Description: Vyron programming language 0.9.9-beta.2
+ Self-contained runtime: VM, KyronJIT native JIT, standard library, man page and docs.
+ No extra packages needed.
+

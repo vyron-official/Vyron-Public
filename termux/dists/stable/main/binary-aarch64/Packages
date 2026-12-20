@@ -1,0 +1,17 @@
+Package: vyron
+Version: 0.9.9-beta.2
+Architecture: aarch64
+Maintainer: Vyron Project
+Installed-Size: 37076
+Depends: libandroid-spawn, libc++
+Filename: pool/aarch64/vyron_0.9.9-beta.2_aarch64.deb
+Size: 16343316
+MD5sum: 926bec6b72e997fa491ae61e498e07a9
+SHA1: 21a92ab7b35cb5aa2169f30ff762df48b78398ec
+SHA256: 1f4ac987a8b314593d46bc33a94a2f581618f42b7a5ad0576a606f109ae6909a
+Section: devel
+Priority: optional
+Description: Vyron programming language 0.9.9-beta.2
+ Self-contained runtime: VM, KyronJIT native JIT, standard library, man page and docs.
+ No extra packages needed.
+
