@@ -1,18 +1,18 @@
 {
-  "version": "0.9.9-beta.1",
+  "version": "0.9.9-beta.2",
   "description": "Vyron programming language, virtual machine, compiler and KyronJIT runtime.",
   "homepage": "https://github.com/vyron-official/Vyron-Public",
-  "license": "Proprietary",
+  "license": "Apache-2.0",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v0.9.9-beta.1/Vyron-0.9.9-beta.1-windows-x86_64.zip",
-      "hash": "a8381bfed6ca56f21f49598c190db7961f9b28a1b0b12a15a5dcfeba250711fe",
-      "extract_dir": "Vyron-0.9.9-beta.1-windows-x86_64"
+      "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v0.9.9-beta.2/Vyron-0.9.9-beta.2-windows-x86_64.zip",
+      "hash": "18f451b7bc957f9be1e3fe97624ec92d20068954b5e1e13c820070381f3a86af",
+      "extract_dir": "Vyron-0.9.9-beta.2-windows-x86_64"
     },
     "arm64": {
-      "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v0.9.9-beta.1/Vyron-0.9.9-beta.1-windows-aarch64.zip",
-      "hash": "a2b7bfcf52a54db4f613b1aa8f13a03f20052673cd5639a27537e231791b502f",
-      "extract_dir": "Vyron-0.9.9-beta.1-windows-aarch64"
+      "url": "https://github.com/vyron-official/Vyron-Public/releases/download/v0.9.9-beta.2/Vyron-0.9.9-beta.2-windows-aarch64.zip",
+      "hash": "cb2f65ae6599c47b5105988971eea983af94f6d35dffed069db35bcbbdf108ef",
+      "extract_dir": "Vyron-0.9.9-beta.2-windows-aarch64"
     }
   },
   "bin": [
